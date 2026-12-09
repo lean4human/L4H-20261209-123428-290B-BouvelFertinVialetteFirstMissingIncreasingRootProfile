@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The counts one and n are excluded. Length one and prime lengths yield an empty divisor poset.",
+      "clause": "proper-divisors",
+      "conclusion": "Membership in the Lean predicate is precisely membership in the divisor poset P(n).",
+      "definitions": "The two strict bounds select the nontrivial proper counts and k ∣ n enforces divisibility.",
+      "dependencies": "This predicate restricts the codomain of allowable upsets and the counts appearing in a root profile.",
+      "hypotheses": "Positivity of n comes from the lower-length conjunct or the fixed length thirty.",
+      "nonvacuity": "Composite lengths can have nonempty P(n). For instance, the count two belongs to P(4).",
+      "quantifiers": "For each positive permutation length n, membership is tested for an arbitrary natural count k.",
+      "scope_and_credit": "The nontrivial proper divisors and their divisibility order are defined in §5.1, p. 31.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since n is positive, n/k is positive for the allowed k and all k fibers are populated.",
+      "clause": "increasing-root",
+      "conclusion": "Every label has a fiber of size n/k and the values strictly increase on any two positions in that fiber in position order.",
+      "definitions": "The fibers of the total labeling partition the positions. A bijection of Fin n is a permutation after shifting indices by one.",
+      "dependencies": "Labeling the parts of an indexed or unindexed partition gives the fibers. Taking fibers of a labeling recovers a partition.",
+      "hypotheses": "The root definition requires a positive divisor k of n, so natural-number division gives the exact required part size.",
+      "nonvacuity": "The increasing permutation admits such a partition for each positive divisor by splitting positions into consecutive equal parts.",
+      "quantifiers": "For a fixed permutation and count, there must exist one labeling that works for every pair of positions and every label.",
+      "scope_and_credit": "The root partition is the definition in §1.2, p. 2. The fixed Lean bridge is increasingRoot_iff_paper_fibers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the allowed divisor set is empty the root profile is empty. The definition also permits the full profile.",
+      "clause": "root-profile",
+      "conclusion": "The Lean set agrees with the paper’s E-star for the same permutation under the order-preserving reindexing.",
+      "definitions": "The profile collects exactly the counts satisfying the two strict bounds and the increasing-root predicate.",
+      "dependencies": "Exact comparison of these sets will check both the presence of every prescribed root and the absence of every other allowed root.",
+      "hypotheses": "Divisibility k ∣ n is supplied by bouvelIncreasingRoot, while the root profile itself excludes the two trivial counts.",
+      "nonvacuity": "The increasing permutation yields all proper divisor counts. A decreasing permutation yields the empty profile.",
+      "quantifiers": "For a fixed permutation of length n, membership is tested independently for each natural root count k.",
+      "scope_and_credit": "The authors define the profile in §5.1, p. 31, and show that such sets are upward closed in Lemma 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and full subsets are both upsets. A consequence reaching l = n lies outside the closure condition.",
+      "clause": "divisibility-upset",
+      "conclusion": "Every multiple l of k that is also a nontrivial proper divisor belongs to the same set U.",
+      "definitions": "A divisor upset is a subset of P(n) closed upwards inside P(n) under the relation k divides l.",
+      "dependencies": "The upset predicate uses the proper-divisor predicate. This agrees by unfolding with ExactClassification.ProperDivisorUpset.",
+      "hypotheses": "The implication assumes k belongs to U, l belongs to P(n), and k divides l in that direction.",
+      "nonvacuity": "Proper upsets can occur with incomparable divisors. At n = 6, the singleton containing two is an upset.",
+      "quantifiers": "For a given n and U, the closure implication applies to every pair k and l of natural counts.",
+      "scope_and_credit": "The order and the fact that realized root profiles are upsets appear in §5.1, p. 31, and Lemma 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths one and every prime below thirty are included, with the empty upset realized by a permutation.",
+      "clause": "all-positive-lengths-below-thirty",
+      "conclusion": "For each admissible n and U, existence of a realizing permutation proves the lower-bound conjunct for the first failure.",
+      "definitions": "A realizing witness is a single permutation of Fin n whose set of nontrivial root counts equals U.",
+      "dependencies": "ExactClassification.result excludes a missing upset below thirty. The fiber equivalence transports equality to the frozen profile.",
+      "hypotheses": "The bounds exclude zero and thirty. The only condition imposed on U is the stated divisor upset predicate.",
+      "nonvacuity": "For length twelve the paper gives eight distinct upsets and realizers in Table 2, so the obligation includes substantive cases.",
+      "quantifiers": "The universal quantifiers range over all positive lengths below thirty and over all upsets at each such length.",
+      "scope_and_credit": "The restriction to lengths below thirty belongs to the first-failure subproblem of §5.2, p. 33. The classification bound comes from TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conjunct permits any missing upset. The fixed upstream classification identifies the witness {2, 3, 6, 10, 15}.",
+      "clause": "missing-upset-at-thirty",
+      "conclusion": "This conjunct exhibits a failure at thirty. Together with all the smaller positive lengths being universal it proves minimality.",
+      "definitions": "The predicate first requires an upset in P(30) and then compares it with the complete root profile of each permutation.",
+      "dependencies": "ExactClassification.result forces every realized profile at thirty to differ from excludedProfile. The fiber bridge transfers that exclusion.",
+      "hypotheses": "The permutation domain is exactly Fin 30. The witness U must be a subset of proper divisors and satisfy upward closure.",
+      "nonvacuity": "The domain of permutations contains the identity. The proposed missing set is a proper upset, and the exclusion concerns exact equality.",
+      "quantifiers": "At length thirty there must exist a single upset U whose equality with the profile is false for every permutation.",
+      "scope_and_credit": "The paper poses the universality question in §5.2, p. 33. The value thirty and its witnessed exclusion are the fixed TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2fe6613417552341fb61a2fce3dff3822688c8355125c9b650085f6cc205e1ab",
+  "repository": "lean4human/L4H-20261209-123428-290B-BouvelFertinVialetteFirstMissingIncreasingRootProfile",
+  "reviewer_operation": "site-review-awxgQKjOn3RY5ULDaXn23pnPtpfmr8mkMNhgTfVC8gE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript isolates the first failure in the first question of §5.2, p. 33. The obligations cover the divisor domain and order, the equitable increasing partition, the exact profile and its admissible upsets, realization for every positive smaller length, and one admissible upset at thirty missed by every permutation. The paper asks for the entire set of universal lengths. This target is the stated minimum-length subproblem, with the answer thirty attributed to the fixed TrureTuring result.",
+  "source_digest": "0be018b42d0dbb98362e502c459af85d69949ec9234e67aba5ae0e86d4bf1a7c",
+  "target_id": "proposition"
+}
