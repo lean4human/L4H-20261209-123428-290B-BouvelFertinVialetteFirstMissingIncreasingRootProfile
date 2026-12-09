@@ -24,6 +24,30 @@
           "value": "首次失效的长度确定了仅靠整除细化即可刻画根谱的初始范围。在这个边界上，两个互不可整除的根数同时出现会强制出现另一个根数。"
         }
       },
+      "review": {
+        "boundary_cases": "Length 1 and all primes below 30 are included and have only the empty divisor upset. Counts 1 and n are excluded from E*(π). The two conjuncts cover positive lengths below 30 and the fixed length 30, respectively. The identity and decreasing permutations realize the full and empty profiles, respectively.",
+        "correspondence": {
+          "conclusion": "For every positive n below 30 and every admissible U, the first conjunct supplies one permutation whose entire root profile equals U. The second conjunct supplies one admissible U at length 30 and asserts bouvelRootProfile π ≠ U for every permutation π of that length. Together the conjuncts give minimality of 30.",
+          "correspondence": "The shift i ↦ i + 1 identifies Fin n with {1, …, n} in increasing order, for both positions and values. Labeling the k parts of a partition gives Fin k fibers, and taking the fibers recovers the partition. Set equality imposes both the presence of every root count in U and the absence of every other proper root count. The six clauses connect the divisor domain, root predicate, profile, upset condition and the two conjuncts to their frozen manuscript excerpts.",
+          "definitions": "bouvelProperDivisor selects the natural counts k with 1 < k < n and k ∣ n, which is P(n). bouvelIncreasingRoot uses a labeling of the positions by Fin k whose fibers have size n/k and whose permutation values strictly increase in position order. bouvelRootProfile collects exactly the counts in P(n) admitting such a root, which is E*(π). bouvelProperDivisorUpset gives the subsets of P(n) closed upwards within P(n) under divisibility.",
+          "hypotheses": "The first conjunct assumes 0 < n and n < 30 and that U is a divisor upset at n. The second conjunct fixes n = 30 and requires the existential witness U to satisfy that same upset predicate at 30. The root predicate requires k to be positive and to divide n.",
+          "reviewer": "site-review-awxgQKjOn3RY5ULDaXn23pnPtpfmr8mkMNhgTfVC8gE",
+          "scope": "The target is the first-failure subproblem of the first question in §5.2, limited to the universal realizability of upsets for 1 ≤ n < 30 and the existence of a missing upset at n = 30. The full paper question ranges over all positive lengths.",
+          "source_statement": "Bouvel, Fertin and Vialette, arXiv:2612.05879v1, §5.2, p. 33, first question. “For which positive integers $n$ does every upward-closed subset of $P(n)$ correspond to $E^\\ast(\\pi)$ for some $\\pi\\in S(n)$?” The frozen manuscript selects the least positive length with a nonrealizable upset and states that this length is 30."
+        },
+        "dependencies": "The paper defines increasing roots in §1.2 and the divisor poset and root profile in §5.1. Lemma 5.1 supplies upward closure. The proof uses the fixed TrureTuring ExactClassification.result and ExactClassification.increasingRoot_iff_paper_fibers. Solution.lean uses this bridge to identify the two root profiles and transfers both conjuncts to wishpool_target_prop.",
+        "domains": "Lengths and divisor counts are natural numbers. At a positive length n the permutations are all Equiv.Perm (Fin n), candidate profiles have type Set ℕ with support in P(n), and positions and part labels have types Fin n and Fin k, respectively.",
+        "evidence": {
+          "audit_sha256": "3c7fa1e4f5f5e58d6387a523bd1437d9ca51dfee615e2b3e94ae86944d68de3a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2fe6613417552341fb61a2fce3dff3822688c8355125c9b650085f6cc205e1ab"
+        },
+        "nonvacuity": "Table 2 at length 12 realizes all eight upsets of P(12). At length 30 the permutation domain contains the identity and {2, 3, 6, 10, 15} is a proper upset of P(30). The obstruction concerns exact equality with that nonempty upset.",
+        "preparer": "site-publication-07e4cefbf99580fd1381e43f8ea86a5ff7566100",
+        "reviewer": "site-review-awxgQKjOn3RY5ULDaXn23pnPtpfmr8mkMNhgTfVC8gE",
+        "source_sha256": "0be018b42d0dbb98362e502c459af85d69949ec9234e67aba5ae0e86d4bf1a7c",
+        "target_digest": "b9bb3c1e56ef8d44c25e0985b10c0242def57ba5b543776cf4df1cd9480b9d5e"
+      },
       "source": {
         "authors": [
           "Mathilde Bouvel",
@@ -36,7 +60,7 @@
         "revision": "07e4cefbf99580fd1381e43f8ea86a5ff7566100",
         "sha256": "0be018b42d0dbb98362e502c459af85d69949ec9234e67aba5ae0e86d4bf1a7c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b9bb3c1e56ef8d44c25e0985b10c0242def57ba5b543776cf4df1cd9480b9d5e"
     }
   }
