@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-123428-290B-BouvelFertinVialetteFirstMissingIncreasingRootProfile",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $S(n)$ be the set of permutations of $\\{1,\\ldots,n\\}$ and let $P(n)=\\{k:k\\mid n,\\ 1<k<n\\}$, ordered by divisibility. A permutation $\\pi\\in S(n)$ admits an increasing $k$-root if its positions can be partitioned into $k$ parts of size $n/k$ and the values of $\\pi$ strictly increase along the positions of each part. Write $E^*(\\pi)$ for the set of $k\\in P(n)$ for which $\\pi$ admits such a root.\n\nFind the least positive length $n$ at which some upward-closed subset $U$ of $P(n)$ is not $E^*(\\pi)$ for any $\\pi\\in S(n)$. The Lean target states that this least length is $30$. It requires that every such $U$ has a realizing permutation for each $1\\le n<30$ and that at $n=30$ at least one such $U$ has no realizing permutation.",
+          "title": "First failure of increasing-root profile realizability",
+          "value": "The first failing length locates the boundary of the range where divisibility refinement suffices. At that boundary, the coexistence of roots of two incomparable counts forces an additional root."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，记 $S(n)$ 为 $\\{1,\\ldots,n\\}$ 的全体排列，令 $P(n)=\\{k:k\\mid n,\\ 1<k<n\\}$，按整除关系排序。若能将排列 $\\pi\\in S(n)$ 的位置划分为 $k$ 个部分，每部分恰有 $n/k$ 个位置，且各部分内按位置递增读取时排列值严格递增，则称 $\\pi$ 具有递增 $k$ 根。记 $E^*(\\pi)$ 为 $P(n)$ 中使 $\\pi$ 具有递增 $k$ 根的所有 $k$ 所成的集合。\n\n求最小的正整数 $n$，使 $P(n)$ 的某个上闭集 $U$ 无法写成任何 $\\pi\\in S(n)$ 的 $E^*(\\pi)$。Lean 目标断言该最小长度为 $30$，即对每个 $1\\le n<30$，每个这样的 $U$ 都可由某个排列实现，而在 $n=30$ 时至少有一个这样的 $U$ 无法实现。",
+          "title": "递增根谱无法实现的最小排列长度",
+          "value": "首次失效的长度确定了仅靠整除细化即可刻画根谱的初始范围。在这个边界上，两个互不可整除的根数同时出现会强制出现另一个根数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mathilde Bouvel",
+          "Guillaume Fertin",
+          "Stéphane Vialette"
+        ],
+        "locator": "§5.2, p. 33, first question in the paragraph beginning “Generally, several questions may be asked on the root profiles that can appear.” This target asks for the first failure of the universality property posed there.",
+        "path": "README.md",
+        "prior_credit": "Bouvel, Fertin and Vialette asked which lengths have universal realizability, proved upward closure in Lemma 5.1, and exhibited all eight profiles at length 12 in Table 2. The TrureTuring dossier credits its ExactClassification.result with the first-failure result at length 30.",
+        "revision": "07e4cefbf99580fd1381e43f8ea86a5ff7566100",
+        "sha256": "0be018b42d0dbb98362e502c459af85d69949ec9234e67aba5ae0e86d4bf1a7c"
+      },
+      "state": "preparing",
+      "target_digest": "b9bb3c1e56ef8d44c25e0985b10c0242def57ba5b543776cf4df1cd9480b9d5e"
+    }
+  }
 }
