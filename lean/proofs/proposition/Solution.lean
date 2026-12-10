@@ -22,6 +22,7 @@ private theorem bouvel_excluded_profile_upset : bouvelProperDivisorUpset 30 excl
     obtain ⟨hlower, hupper, hdiv⟩ := hl
     simp only [excludedProfile, Set.mem_insert_iff, Set.mem_singleton_iff] at hk ⊢
     interval_cases l <;> norm_num at hdiv <;> norm_num
+    rcases hk with rfl | rfl | rfl | rfl | rfl <;> norm_num at hkl
 
 theorem wishpool_solution : wishpool_target_prop := by
   classical
